@@ -42,7 +42,7 @@
     .sync-card{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:1}
     .sync-input{width:128px;border:none;background:#f7f4ee;border-radius:12px;padding:10px 12px;font-weight:800;text-transform:uppercase;color:#433d36}
     .ghost-btn{border:none;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 4px 12px rgba(0,0,0,.05);font-weight:800;color:#5a5248}
-    .sync-status{width:100%;font-size:12px;color:#8a8175;text-align:right}
+    .sync-card{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;justify-content:flex-end;flex:1}     .sync-group{background:rgba(255,255,255,.66);border:1px solid #eee5d9;border-radius:16px;padding:10px;min-width:0}     .sync-room-group{flex:1 1 360px}     .sync-link-group{flex:0 0 auto;min-width:160px}     .sync-group-title{font-size:11px;color:#8f8678;font-weight:800;letter-spacing:.2px;margin-bottom:8px}     .sync-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}     .sync-actions-share{justify-content:flex-end}     .sync-input{flex:1 1 120px;width:auto;min-width:0;border:none;background:#f7f4ee;border-radius:12px;padding:10px 12px;font-weight:800;text-transform:uppercase;color:#433d36}     .ghost-btn{border:none;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 4px 12px rgba(0,0,0,.05);font-weight:800;color:#5a5248;white-space:nowrap}     .sync-status{width:100%;font-size:12px;color:#8a8175;text-align:right}     .sync-privacy-note{width:100%;font-size:11px;color:#9a907f;text-align:right;margin-top:-2px}     
     .quick-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
     .quick-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .calendar-toggle{border:none;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.06);font-weight:800;color:#4d463f;display:flex;align-items:center;gap:8px}
@@ -163,7 +163,7 @@
     .reflect-save{border:none;border-radius:14px;padding:12px 14px;background:#ffbe76;color:#2a1f10;font-weight:800}
     .reflect-note{font-size:12px;color:rgba(255,255,255,.45)}     #boot-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fffdf9,#f8f3ea);opacity:0;transition:opacity .45s ease}     #boot-splash.is-visible{opacity:1}     #boot-splash.is-hiding{opacity:0;pointer-events:none}     .boot-splash-card{display:flex;align-items:center;justify-content:center;width:132px;height:132px;border-radius:36px;background:rgba(255,255,255,.96);box-shadow:0 20px 50px rgba(34,26,18,.10), inset 0 1px 0 rgba(255,255,255,.9);transform:translateY(10px) scale(.96);opacity:.94;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .45s ease}     #boot-splash.is-visible .boot-splash-card{transform:translateY(0) scale(1);opacity:1}     #boot-splash.is-hiding .boot-splash-card{transform:translateY(-12px) scale(.94);opacity:0}     #boot-splash-logo{width:86px;height:86px;border-radius:24px;display:block;object-fit:cover;box-shadow:0 10px 24px rgba(0,0,0,.10)}
 
-    @media (max-width:900px){       .app{max-width:430px;padding:12px 12px calc(116px + env(safe-area-inset-bottom))}       .main-layout{grid-template-columns:1fr}       .left-pane{position:static}       .sync-card{justify-content:flex-start}       .sync-status{text-align:left}       .mood-row{gap:5px}       .mood-chip{padding:8px 9px;font-size:12px}       .add-row{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding-right:0}       .add-go{min-width:62px;padding:11px 13px}       .fab{right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px}     }
+    @media (max-width:900px){       .app{max-width:430px;padding:12px 12px calc(116px + env(safe-area-inset-bottom))}       .main-layout{grid-template-columns:1fr}       .left-pane{position:static}       .sync-card{justify-content:flex-start}       .sync-status{text-align:left}       .sync-group{width:100%}       .sync-room-group,.sync-link-group{flex:1 1 100%}       .sync-actions{justify-content:flex-start}       .sync-actions-share{justify-content:flex-start}       .sync-privacy-note{text-align:left}       .mood-row{gap:5px}       .mood-chip{padding:8px 9px;font-size:12px}       .add-row{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding-right:0}       .add-go{min-width:62px;padding:11px 13px}       .fab{right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px}     }
     @media (max-width:390px){       .app{padding:10px 10px calc(122px + env(safe-area-inset-bottom))}       .day-cell{min-height:42px}       .mood-row{gap:4px}       .mood-chip{padding:7px 8px;font-size:11px}       .add-row{gap:6px}       .add-go{min-width:58px;padding:11px 12px;font-size:14px}       .sheet-actions{grid-template-columns:1fr}       .fab{right:calc(12px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:54px;height:54px;font-size:26px}     }
   </style>
 </head>
@@ -287,31 +287,8 @@
         history.replaceState(null, '', url.toString());
       }catch(e){}
     }
-    function rememberRoomCode(code){
-      const normalized = normalizeRoomCode(code);
-      if(!normalized) return;
-      state.roomCode = normalized;
-      state.roomInput = roomCodeDisplay(normalized);
-      try{ localStorage.setItem(CURRENT_ROOM_KEY, normalized); }catch(e){}
-      try{ sessionStorage.setItem(CURRENT_ROOM_KEY, normalized); }catch(e){}
-      setRoomInUrl(normalized);
-    }
-    function restoreSavedRoomCode(){
-      try{
-        const url = new URL(window.location.href);
-        const fromUrl = normalizeRoomCode(url.searchParams.get('room') || '');
-        if(fromUrl) return fromUrl;
-      }catch(e){}
-      try{
-        const fromLocal = normalizeRoomCode(localStorage.getItem(CURRENT_ROOM_KEY) || '');
-        if(fromLocal) return fromLocal;
-      }catch(e){}
-      try{
-        const fromSession = normalizeRoomCode(sessionStorage.getItem(CURRENT_ROOM_KEY) || '');
-        if(fromSession) return fromSession;
-      }catch(e){}
-      return '';
-    }
+    function rememberRoomCode(code){       const normalized = normalizeRoomCode(code);       if(!normalized) return;       state.roomCode = normalized;       state.roomInput = roomCodeDisplay(normalized);       try{ localStorage.setItem(CURRENT_ROOM_KEY, normalized); }catch(e){}       try{ sessionStorage.setItem(CURRENT_ROOM_KEY, normalized); }catch(e){}       setRoomInUrl('');     }
+    function restoreSavedRoomCode(){       try{         const fromLocal = normalizeRoomCode(localStorage.getItem(CURRENT_ROOM_KEY) || '');         if(fromLocal) return fromLocal;       }catch(e){}       try{         const fromSession = normalizeRoomCode(sessionStorage.getItem(CURRENT_ROOM_KEY) || '');         if(fromSession) return fromSession;       }catch(e){}       return '';     }
     function activeStorageKey(){ return state.roomCode ? ROOM_PREFIX + state.roomCode : STORAGE_KEY; }
     function canUseCloud(){ return !!(CLOUD_SYNC_CONFIG.databaseURL); }
     function realtimeRoomUrl(code){ return `${CLOUD_SYNC_CONFIG.databaseURL}/rooms/${encodeURIComponent(code)}.json`; }
@@ -375,7 +352,7 @@
       state.syncNotice = '코드 동기화 중...';
       cloudSaveRoom(code, currentPayload()).then(ok=>{
         if(seq !== remoteSaveSeq) return;
-        state.syncNotice = ok ? `입장코드 ${roomCodeDisplay(code)} 동기화됨` : '동기화 실패 · 잠시 후 다시 시도';
+        state.syncNotice = ok ? `이 기기에 입장코드 ${roomCodeDisplay(code)} 저장됨` : '동기화 실패 · 잠시 후 다시 시도';
         render();
       });
     }
@@ -452,7 +429,7 @@
         alert(`입장코드: ${text}`);
       }
     }
-    async function hydrateRoomFromCloud(){
+        async function copyShareLink(){       try{         const url = new URL(window.location.href);         const shareUrl = `${url.origin}${url.pathname}`;         await navigator.clipboard.writeText(shareUrl);         state.syncNotice = '앱 기본 링크 복사됨';         render();       }catch(e){         try{           const shareUrl = `${window.location.origin}${window.location.pathname}`;           alert(`공유용 링크: ${shareUrl}`);         }catch(err){           alert('공유용 링크 복사에 실패했어.');         }       }     }     async function hydrateRoomFromCloud(){
       if(!state.roomCode || !canUseCloud()) return;
       const remote = await cloudLoadRoom(state.roomCode);
       if(remote?.payload && Object.keys(remote.payload).length){
@@ -973,13 +950,7 @@
                 <div class="today-date">${todayFullLabel(todayStr())}</div>
                 <div class="today-note">현재 보고 있는 목록: ${fmtDate(state.selectedDate)}</div>
               </div>
-              <div class="sync-card">
-                <input id="room-code-input" class="sync-input" value="${esc(state.roomInput || '')}" placeholder="입장코드">
-                <button class="ghost-btn" data-action="create-room-code">코드 생성</button>
-                <button class="ghost-btn" data-action="join-room-code">입장</button>
-                <button class="ghost-btn" data-action="copy-room-code">복사</button>
-                <div class="sync-status">${esc(state.syncNotice || (canUseCloud() ? '입장코드로 여러 기기 동기화 가능' : '클라우드 저장소 연결 필요'))}</div>
-              </div>
+              <div class="sync-card">                 <div class="sync-group sync-room-group">                   <div class="sync-group-title">입장코드</div>                   <div class="sync-actions">                     <input id="room-code-input" class="sync-input" value="${esc(state.roomInput || '')}" placeholder="입장코드 입력">                     <button class="ghost-btn" data-action="create-room-code">코드 생성</button>                     <button class="ghost-btn" data-action="join-room-code">입장</button>                     <button class="ghost-btn" data-action="copy-room-code">코드 복사</button>                   </div>                 </div>                 <div class="sync-group sync-link-group">                   <div class="sync-group-title">공유용 링크</div>                   <div class="sync-actions sync-actions-share">                     <button class="ghost-btn" data-action="copy-share-link">앱 링크 복사</button>                   </div>                 </div>                 <div class="sync-status">${esc(state.syncNotice || (canUseCloud() ? '입장코드로 여러 기기 동기화 가능' : '클라우드 저장소 연결 필요'))}</div>                 <div class="sync-privacy-note">공유 링크에는 입장코드가 포함되지 않아요</div>               </div>
             </div>
           </div>
 
@@ -1098,7 +1069,7 @@
       if(action === 'save-category'){ saveCategory(); return; }
       if(action === 'create-room-code'){ createRoomAndSave(); return; }
       if(action === 'join-room-code'){ joinRoomFromInput(); return; }
-      if(action === 'copy-room-code'){ copyRoomCode(); return; }
+      if(action === 'copy-room-code'){ copyRoomCode(); return; }       if(action === 'copy-share-link'){ copyShareLink(); return; }
       if(action === 'add-task'){ addTask(btn.dataset.catId); return; }
       if(action === 'toggle-calendar'){ state.showCalendar = !state.showCalendar; render(); return; }
       if(action === 'toggle-reflection'){ state.showReflection = !state.showReflection; render(); return; }
@@ -1173,7 +1144,7 @@
       moveTaskByDrop(state.dragTaskId, zone.dataset.dropCat || zone.dataset.cat || zone.dataset.dropCatId || zone.dataset.dropCat, zone.dataset.dropPriority || zone.dataset.priority, beforeRow?.dataset.rowId);
     });
 
-    startSplash();      async function boot(){       load();       if(state.roomCode) rememberRoomCode(state.roomCode);       await hydrateRoomFromCloud();       autoAdvanceToToday(true);       startRoomPolling();       startDayWatcher();       render();       finishSplash();     }      boot();
+    startSplash();      setRoomInUrl('');      async function boot(){       load();       if(state.roomCode) rememberRoomCode(state.roomCode);       await hydrateRoomFromCloud();       autoAdvanceToToday(true);       startRoomPolling();       startDayWatcher();       render();       finishSplash();     }      boot();
   </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
